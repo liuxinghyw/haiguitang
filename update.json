@@ -1,9 +1,1 @@
-{
-  "versionCode": 81,
-  "versionName": "3.4.9.4",
-  "changelog": "检查更新加了超时与重试；填错地址会给更清楚的话",
-  "apk": "https://aka.doubaocdn.com/s/P2KdXVVyL3",
-  "size": 32143571,
-  "sha256": "a87787db85345f8a1676d9928bc655e13b08daf84efb6fdb7cf36366220bfb23",
-  "force": false
-}
+{"versionCode":87,"versionName":"3.5.0","changelog":"章节名一起读出来了；小说页重排为在线找书+书架两张卡片；维基文库与古腾堡改成真正的解析","apk":"https://github.com/liuxinghyw/haiguitang/releases/download/v3.5.0/haiguitang-v3.5.0.apk","size":32151763,"sha256":"efb35bb67828d3d67dcae1f79e7091794c6c842bafa476c0bd39241ca00bb4ec","force":false}
