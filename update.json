@@ -1,0 +1,9 @@
+{
+  "versionCode": 81,
+  "versionName": "3.4.9.4",
+  "changelog": "检查更新加了超时与重试；填错地址会给更清楚的话",
+  "apk": "https://aka.doubaocdn.com/s/P2KdXVVyL3",
+  "size": 32143571,
+  "sha256": "a87787db85345f8a1676d9928bc655e13b08daf84efb6fdb7cf36366220bfb23",
+  "force": false
+}
