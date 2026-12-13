@@ -4,6 +4,10 @@ NS = 'haiguitang-soup'
 VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9']
 OUT = 'stats.json'
 
+# 早期手工测试打点（curl 自测），从计数里扣掉，不算真实用户
+BASELINE_INSTALLS = 1
+BASELINE_DAYS = {'2026-12-13': 1}
+
 def get(key):
     url = f'https://abacus.jasoncameron.dev/get/{NS}/{key}'
     for i in range(5):
@@ -37,7 +41,7 @@ for i in range(29, -1, -1):
     time.sleep(1.5)
     if v is None:
         v = (prev.get('days') or {}).get(k, 0)
-    days[k] = v
+    days[k] = max(0, v - BASELINE_DAYS.get(k, 0))
 
 versions = {}
 for ver in VER_BASE:
@@ -51,6 +55,8 @@ for ver in VER_BASE:
 installs = get('installs')
 if installs is None:
     installs = prev.get('installs', 0)
+else:
+    installs = max(0, installs - BASELINE_INSTALLS)
 
 data = {
     'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
