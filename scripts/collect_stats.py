@@ -1,7 +1,21 @@
 import json, os, time, datetime, urllib.request, urllib.error
 
 NS = 'haiguitang-soup'
-VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9', '3.5.10', '3.5.11', '3.5.12']
+VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9']
+
+
+def ver_list():
+    out = list(VER_BASE)
+    try:
+        import base64 as _b64
+        with urllib.request.urlopen('https://api.github.com/repos/liuxinghyw/haiguitang/contents/update.json', timeout=12) as r:
+            d = json.load(r)
+            cur = json.loads(_b64.b64decode(d['content']))['versionName']
+            if cur not in out:
+                out.append(cur)
+    except Exception:
+        pass
+    return out
 OUT = 'stats.json'
 
 # 早期手工测试打点（curl 自测），从计数里扣掉，不算真实用户
@@ -44,7 +58,7 @@ for i in range(29, -1, -1):
     days[k] = max(0, v - BASELINE_DAYS.get(k, 0))
 
 versions = {}
-for ver in VER_BASE:
+for ver in ver_list():
     key = 'v' + ver.replace('.', '_')
     v = get(key)
     time.sleep(1.5)
