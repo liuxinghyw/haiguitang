@@ -1,7 +1,7 @@
 import json, os, time, datetime, urllib.request, urllib.error, base64
 
 NS = 'haiguitang-soup'
-VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9']
+VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9', '3.5.10', '3.5.11']
 OUT = 'stats.json'
 DAYS = 14
 GAP = 2.0
@@ -10,16 +10,37 @@ BASELINE_INSTALLS = 1
 BASELINE_DAYS = {'2026-12-13': 1}
 
 
+def _cur_version():
+    # 1) 带 token 的 contents 接口（不受匿名限流影响）
+    tok = os.environ.get('GITHUB_TOKEN') or ''
+    if not tok:
+        try:
+            tok = open(os.path.expanduser('~/.gh_token')).read().strip()
+        except Exception:
+            tok = ''
+    if tok:
+        try:
+            req = urllib.request.Request(
+                'https://api.github.com/repos/liuxinghyw/haiguitang/contents/update.json',
+                headers={'Authorization': 'token ' + tok, 'User-Agent': 'hgt-stats'})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                d = json.load(r)
+            return json.loads(base64.b64decode(d['content']))['versionName']
+        except Exception:
+            pass
+    # 2) jsDelivr 镜像
+    try:
+        with urllib.request.urlopen('https://cdn.jsdelivr.net/gh/liuxinghyw/haiguitang@main/update.json', timeout=12) as r:
+            return json.load(r)['versionName']
+    except Exception:
+        return None
+
+
 def ver_list():
     out = list(VER_BASE)
-    try:
-        with urllib.request.urlopen('https://api.github.com/repos/liuxinghyw/haiguitang/contents/update.json', timeout=12) as r:
-            d = json.load(r)
-            cur = json.loads(base64.b64decode(d['content']))['versionName']
-            if cur not in out:
-                out.append(cur)
-    except Exception:
-        pass
+    cur = _cur_version()
+    if cur and cur not in out:
+        out.append(cur)
     return out
 
 
