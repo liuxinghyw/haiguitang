@@ -1,7 +1,7 @@
 import json, os, time, datetime, urllib.request, urllib.error
 
 NS = 'haiguitang-soup'
-VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9']
+VER_BASE = ['3.5.5', '3.5.6', '3.5.7', '3.5.8', '3.5.9', '3.5.10']
 OUT = 'stats.json'
 
 # 早期手工测试打点（curl 自测），从计数里扣掉，不算真实用户
