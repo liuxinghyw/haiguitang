@@ -1,9 +1,9 @@
 {
- "versionCode": 100,
- "versionName": "3.5.13",
+ "versionCode": 101,
+ "versionName": "3.5.14",
  "changelog": "修复一些问题。",
- "apk": "https://gitee.com/shooting-star-htw/haiguitang/releases/download/v3.5.13/haiguitang-v3.5.13.apk",
- "size": 33528118,
- "sha256": "00b50e11d6436454a012eff3182533dbeb24a3a32cc63a30d32a00465553e883",
+ "apk": "https://gitee.com/shooting-star-htw/haiguitang/releases/download/v3.5.14/haiguitang-v3.5.14.apk",
+ "size": 33696054,
+ "sha256": "f7edb1bb4c0e5ffcbf2743f8dac35a954e8802066802860758e087d89094f85b",
  "force": false
 }
