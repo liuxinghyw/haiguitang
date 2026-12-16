@@ -1,9 +1,9 @@
 {
- "versionCode": 101,
- "versionName": "3.5.14",
- "changelog": "修复一些问题。",
- "apk": "https://gitee.com/shooting-star-htw/haiguitang/releases/download/v3.5.14/haiguitang-v3.5.14.apk",
- "size": 33696054,
- "sha256": "f7edb1bb4c0e5ffcbf2743f8dac35a954e8802066802860758e087d89094f85b",
+ "versionCode": 114,
+ "versionName": "4.1.3",
+ "changelog": "版本更新说明（3.5.14—4.1.3）\n\n界面优化：顶栏新增字体切换按钮，支持宋体、黑体、楷体与系统字体；底部操作栏重新布局，模式选择改为下拉菜单，快捷问法按需展开，键盘弹起时自动收起底栏、收起后自动恢复；确认弹窗统一为应用内样式，揭汤操作增加二次确认，避免误触；汤馆导航改为方格网格，并整体优化纯白主题配色与层级。\n\n壁纸功能：新增 4 款内置动态壁纸（深海微光、星河流转、烛影摇曳、雨夜窗棂）；新增在线壁纸搜索与每日精选；支持自定义静态壁纸，从相册选图，横图自动转为竖屏并拉伸铺满；支持自定义动态壁纸，可选择 MP4、WebM 视频或 GIF 动图，静音循环播放并铺满整屏，最多保存 5 个，可单独删除。\n\n玩法与体验：新增「隐藏界面」，一键收起全部界面元素，仅保留壁纸，轻触屏幕即可恢复；「半开 + AI思考·开」现可正常调用 AI 裁判，并显示判断依据与思考过程；新增 278 碗「知乎精选」海龟汤；修复多项已知问题，提升稳定性与使用体验。\n\n版本 4.1.3（versionCode 114）。",
+ "apk": "https://github.com/liuxinghyw/haiguitang/releases/download/v4.1.3/haiguitang-v4.1.3.apk",
+ "size": 33712438,
+ "sha256": "cd58a3f4ef2ecc2d467e3b73b93199e79dda18fcbc72666e719868f4a711a1dd",
  "force": false
 }
